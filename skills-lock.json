@@ -1,0 +1,103 @@
+{
+  "skills": {
+    "forui-best-practices": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "3cc33e07fd26f0abbef55ad57c28fc57250da0fe765f00a28db3bd453e7c4df5",
+      "skillPath": ".agents/skills/forui-best-practices/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "forui-cli": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "1dbe0237f26878ce64b06c8d2f84e4ee72cd77ac1bdbc767b67fede7aa3c3bcf",
+      "skillPath": ".agents/skills/forui-cli/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "forui-content-components": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "1b8a6e816dac89a4d47a59047a0a40c5542544a44baa607a996b65d8fcb434cc",
+      "skillPath": ".agents/skills/forui-content-components/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "forui-controls": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "d56c8c1b06ca56f5020a4434a8ecac7e4ad50e91343626cc1890bb82d4aedea0",
+      "skillPath": ".agents/skills/forui-controls/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "forui-forms-inputs": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "04dcf272d82ac631d2a3b80c97144df13a530d76e43ffdb1e88ce174bc5440e3",
+      "skillPath": ".agents/skills/forui-forms-inputs/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "forui-hooks-icons-localization": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "160534cdd3b161988b210d085d66e06b337a1d5a13f02d36e89aab4a1725a852",
+      "skillPath": ".agents/skills/forui-hooks-icons-localization/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "forui-layout-navigation": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "310c5dacd7775500dcc13dd17456ccb8dc6c3d4a3c05b1bbf6e088868c8b3d50",
+      "skillPath": ".agents/skills/forui-layout-navigation/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "forui-overlays-feedback": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "3a5042028cbaf3293357eb658b6efaa1f2fb3fef66a1f31b9218e17c16d66b4b",
+      "skillPath": ".agents/skills/forui-overlays-feedback/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "forui-setup": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "d2d2918bc9261e426079373e1d973aef82998d82d2943188978b3b2bf3f0c362",
+      "skillPath": ".agents/skills/forui-setup/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "forui-styling": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "77a1ce0195544056b5f05e0476a304438f478db0eec1d32328144fad9616e815",
+      "skillPath": ".agents/skills/forui-styling/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "forui-theming": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "0784a1d36214bb5c9687913c1429b75901451c88bb7393a93edb3777f16de1e9",
+      "skillPath": ".agents/skills/forui-theming/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "forui-widget-previews": {
+      "commit": "8d137e678c4caaa1602e24bbe9b4f49f46c23abe",
+      "computedHash": "ea00b63d04d7045545d1df253497c561a6ea8e2b8dea362f3be82bd5b127a9a7",
+      "skillPath": ".agents/skills/forui-widget-previews/SKILL.md",
+      "source": "arasan01/forui-skills",
+      "sourceType": "github"
+    },
+    "supabase": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "computedHash": "2fbff32fd63b7d31585cacf0ed43e5bf8d05dd20d6c0c751d256cb967a00eec1",
+      "skillPath": "skills/supabase/SKILL.md",
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
+    },
+    "supabase-postgres-best-practices": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
+      "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
