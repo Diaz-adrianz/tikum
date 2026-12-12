@@ -8,40 +8,19 @@ final FColors lightColors = FColors(
   systemOverlayStyle: .dark,
   barrier: Color(0x33000000),
   background: Color(0xFFFFFFFF),
-  foreground: Color(0xFF0A0A0A),
-  primary: Color(0xFFBB4D00),
-  primaryForeground: Color(0xFFFFFBEB),
-  secondary: Color(0xFFF5F5F5),
-  secondaryForeground: Color(0xFF171717),
-  muted: Color(0xFFF5F5F5),
-  mutedForeground: Color(0xFF737373),
-  destructive: Color(0xFFE7000B),
-  destructiveForeground: Color(0xFFFAFAFA),
-  error: Color(0xFFE7000B),
-  errorForeground: Color(0xFFFAFAFA),
+  foreground: Color(0xFF1C1917),
+  primary: Color(0xFFF97316),
+  primaryForeground: Color(0xFFFFFFFF),
+  secondary: Color(0xFFF5F5F4),
+  secondaryForeground: Color(0xFF292524),
+  muted: Color(0xFFF5F5F4),
+  mutedForeground: Color(0xFF78716C),
+  destructive: Color(0xFFDC2626),
+  destructiveForeground: Color(0xFFFFFFFF),
+  error: Color(0xFFDC2626),
+  errorForeground: Color(0xFFFFFFFF),
   card: Color(0xFFFFFFFF),
-  border: Color(0xFFE5E5E5),
-  extensions: const [AppColors()],
-);
-
-final FColors darkColors = FColors(
-  brightness: .dark,
-  systemOverlayStyle: .light,
-  barrier: Color(0x7A000000),
-  background: Color(0xFF0A0A0A),
-  foreground: Color(0xFFFAFAFA),
-  primary: Color(0xFF973C00),
-  primaryForeground: Color(0xFFFFFBEB),
-  secondary: Color(0xFF262626),
-  secondaryForeground: Color(0xFFFAFAFA),
-  muted: Color(0xFF262626),
-  mutedForeground: Color(0xFFA1A1A1),
-  destructive: Color(0xFFFF6467),
-  destructiveForeground: Color(0xFFFAFAFA),
-  error: Color(0xFFFF6467),
-  errorForeground: Color(0xFFFAFAFA),
-  card: Color(0xFF171717),
-  border: Color(0x1AFFFFFF),
+  border: Color(0xFFE7E5E4),
   extensions: const [AppColors()],
 );
 
@@ -64,27 +43,39 @@ extension FColorsExtensions on FColors {
 /// Add your fields below, then implement [copyWith], [lerp], [==], and [hashCode].
 /// See https://api.flutter.dev/flutter/material/ThemeExtension-class.html.
 class AppColors extends ThemeExtension<AppColors> {
-  // TODO: add your color fields here:
-  // final Color accent;
+  final Color success;
+  final Color warning;
 
-  const AppColors();
+  const AppColors({
+    this.success = const Color(0xFF16A34A),
+    this.warning = const Color(0xFFF59E0B),
+  });
 
   @override
-  AppColors copyWith() => const AppColors();
+  AppColors copyWith({Color? success, Color? warning}) => AppColors(
+    success: success ?? this.success,
+    warning: warning ?? this.warning,
+  );
 
   @override
   AppColors lerp(covariant AppColors? other, double t) {
     if (other == null) {
       return this;
     }
-    return const AppColors();
+    return AppColors(
+      success: Color.lerp(success, other.success, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
+    );
   }
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is AppColors && runtimeType == other.runtimeType;
+      other is AppColors &&
+          runtimeType == other.runtimeType &&
+          success == other.success &&
+          warning == other.warning;
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, success, warning);
 }

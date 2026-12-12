@@ -37,7 +37,7 @@
 | Images        | `image_picker` (resize on pick), `cached_network_image`                                                            |
 | Datetime      | `intl` (`id_ID`), `timeago` (`id`), `timezone` (`Asia/Jakarta`)                                                    |
 | Models        | Hand-written immutable classes with `fromJson` / `toJson`. No freezed, no json_serializable                        |
-| Config        | `--dart-define-from-file=env.json` (gitignored). Keys: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `GOOGLE_WEB_CLIENT_ID` |
+| Config        | `--dart-define-from-file=env.json` (gitignored). Keys: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GOOGLE_WEB_CLIENT_ID`, `GOOGLE_IOS_CLIENT_ID` |
 
 Rules:
 

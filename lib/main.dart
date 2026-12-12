@@ -1,29 +1,33 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:forui/forui.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:tikum/core/theme/theme.dart';
+import 'package:timeago/timeago.dart' as timeago;
+import 'package:timezone/data/latest.dart' as tz;
+import 'package:tikum/app/app.dart';
+import 'package:tikum/core/config/env.dart';
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  tz.initializeTimeZones();
+  Intl.defaultLocale = 'id_ID';
+  await initializeDateFormatting('id_ID');
+  timeago.setLocaleMessages('id', timeago.IdMessages());
+
+  assert(AppEnv.supabaseUrl.isNotEmpty, 'SUPABASE_URL is missing');
+  assert(
+    AppEnv.supabasePublishableKey.isNotEmpty,
+    'SUPABASE_PUBLISHABLE_KEY is missing',
+  );
+  assert(
+    AppEnv.googleWebClientId.isNotEmpty,
+    'GOOGLE_WEB_CLIENT_ID is missing',
+  );
+
   await Supabase.initialize(
-    url: 'https://zftydeywrznzvidzmbwm.supabase.co',
-    publishableKey: 'sb_publishable_LNeNY__Ovura0AC_pjor9w_B2xlCJn8',
+    url: AppEnv.supabaseUrl,
+    publishableKey: AppEnv.supabasePublishableKey,
   );
-  runApp(Application());
-}
-
-class Application extends StatelessWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context) => MaterialApp.router(
-    supportedLocales: FLocalizations.supportedLocales,
-    localizationsDelegates: const [...FLocalizations.localizationsDelegates],
-    theme: lightTheme.toApproximateMaterialTheme(),
-    darkTheme: darkTheme.toApproximateMaterialTheme(),
-    builder: (context, child) => FTheme(
-      data: Theme.brightnessOf(context) == .light ? lightTheme : darkTheme,
-      child: FToaster(child: FTooltipGroup(child: child!)),
-    ),
-    // TODO: Add your router configuration here.
-  );
+  runApp(const ProviderScope(child: TikumApp()));
 }

@@ -1,0 +1,12 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Tikum",
+			"request": "launch",
+			"type": "dart",
+			"args": ["--dart-define-from-file=env.json"]
+		}
+	]
+}
+
