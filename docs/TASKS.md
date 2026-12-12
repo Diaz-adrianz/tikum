@@ -483,13 +483,13 @@ class TikumApp extends ConsumerWidget { ... }
 - `class AppShell extends ConsumerWidget` taking a `StatefulNavigationShell`.
 - Router branch builder uses `AppShell(navigationShell: navigationShell)`.
 
-- [ ] `FScaffold` with `header: AppHeader()`, `footer: FBottomNavigationBar(...)`, `child: navigationShell`, `childPad: false`. When both use a top border, remove it from the scaffold footer or the navigation bar so it is not drawn twice.
-- [ ] Bottom destinations in order: `Kalender`, `Peta`, `Jelajah`, `Profil` with `FIcons.calendar`, `FIcon(FLucideIcons.map)`, `FIcons.search`, `FIcons.userRound`. Keep index in sync with `navigationShell.currentIndex`; tap calls `goBranch(index, initialLocation: index == currentIndex)`.
-- [ ] Header left: campus selector. Display `selectedCampus.shortName ?? name`, else `Pilih kampus`. Use `FPopoverMenu` listing campuses from static data. Selecting calls `CampusScope.select(id)` and does not update the profile.
-- [ ] Header right: current user avatar from `myProfileProvider.avatarUrl`, initials fallback. Tap → `/profile`.
-- [ ] In `AppShell`, when profile loads and campus scope is null, call `CampusScope.ensureInitialized(profile.campusId)` once.
-- [ ] Header campus change must scope Calendar, Map, and Explore; those screens react in Tasks 16–18.
-- [ ] Handle static data loading with a non-blocking placeholder; no modal spinner in the header.
+- [x] `FScaffold` with `header: AppHeader()`, `footer: FBottomNavigationBar(...)`, `child: navigationShell`, `childPad: false`. When both use a top border, remove it from the scaffold footer or the navigation bar so it is not drawn twice.
+- [x] Bottom destinations in order: `Kalender`, `Peta`, `Jelajah`, `Profil` with `FIcons.calendar`, `FIcon(FLucideIcons.map)`, `FIcons.search`, `FIcons.userRound`. Keep index in sync with `navigationShell.currentIndex`; tap calls `goBranch(index, initialLocation: index == currentIndex)`.
+- [x] Header left: campus selector. Display `selectedCampus.shortName ?? name`, else `Pilih kampus`. Use `FPopoverMenu` listing campuses from static data. Selecting calls `CampusScope.select(id)` and does not update the profile.
+- [x] Header right: current user avatar from `myProfileProvider.avatarUrl`, initials fallback. Tap → `/profile`.
+- [x] In `AppShell`, when profile loads and campus scope is null, call `CampusScope.ensureInitialized(profile.campusId)` once.
+- [x] Header campus change must scope Calendar, Map, and Explore; those screens react in Tasks 16–18.
+- [x] Handle static data loading with a non-blocking placeholder; no modal spinner in the header.
 
 **Done when:** the four destinations switch without losing branch state and campus selection is reflected globally.
 
