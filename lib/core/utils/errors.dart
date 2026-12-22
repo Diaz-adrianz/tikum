@@ -47,10 +47,10 @@ String errorMessage(Object error) {
 }
 
 const _databaseMessages = <String, String>{
-  'Event cancelled': 'Acara sudah dibatalkan.',
-  'Event ended': 'Acara sudah berakhir.',
-  'Registration closed': 'Pendaftaran sudah ditutup.',
-  'Event full': 'Acara sudah penuh.',
+  'Event cancelled': S.eventCancelledReason,
+  'Event ended': S.eventEndedReason,
+  'Registration closed': S.registrationClosedReason,
+  'Event full': S.eventFullReason,
   'Form consent required': 'Kamu harus mengisi formulir terlebih dahulu.',
-  'Event not found': 'Acara tidak ditemukan.',
+  'Event not found': S.eventNotFound,
 };
