@@ -784,15 +784,15 @@ class AsyncView<T> extends StatelessWidget {
 **Interfaces produced:**
 - Map branch screen at `/map`.
 
-- [ ] `FlutterMap` uses OSM tiles at `https://tile.openstreetmap.org/{z}/{x}/{y}.png`, `userAgentPackageName: 'app.project.kel4'`, and visible OpenStreetMap attribution.
-- [ ] Query: `onlyMapped: true`, `limit: 200`, sort distance when origin exists else time, campus scope applied, date span chips: `Hari ini`, `Minggu ini`, `Bulan ini`, `Bulan depan` built with Task 3 helpers. Default chip `Hari ini`.
-- [ ] Filters: categories, campuses, majors via the shared filter sheet. Keep date chips separate.
-- [ ] Group events by `latitude.toStringAsFixed(5)` + `longitude.toStringAsFixed(5)`. Within a group, top = max `guestCount`, tie → earliest `startAt`.
-- [ ] Single marker: poster thumbnail + title; tap → `/events/{id}`. Stack marker: label `{top.title} dan {N} lainnya`; tap → `showFSheet` with `EventCard` list.
-- [ ] User location dot only when `userLocationProvider` returns a real device position; never draw a dot for the campus fallback. Initial center: origin, else selected campus coordinates, else a Jakarta fallback. If the origin resolves after the first build, move the map once; do not recenter on later pans. Handle null coordinates safely.
-- [ ] Stack label uses `N = group length - 1`; a group of one is always a single marker.
-- [ ] Handle empty result with a non-blocking message over the map, and error with retry.
-- [ ] Keep marker widgets small; do not rebuild the map options on every provider tick.
+- [x] `FlutterMap` uses OSM tiles at `https://tile.openstreetmap.org/{z}/{x}/{y}.png`, `userAgentPackageName: 'app.project.kel4'`, and visible OpenStreetMap attribution.
+- [x] Query: `onlyMapped: true`, `limit: 200`, sort distance when origin exists else time, campus scope applied, date span chips: `Hari ini`, `Minggu ini`, `Bulan ini`, `Bulan depan` built with Task 3 helpers. Default chip `Hari ini`.
+- [x] Filters: categories, campuses, majors via the shared filter sheet. Keep date chips separate.
+- [x] Group events by `latitude.toStringAsFixed(5)` + `longitude.toStringAsFixed(5)`. Within a group, top = max `guestCount`, tie → earliest `startAt`.
+- [x] Single marker: poster thumbnail + title; tap → `/events/{id}`. Stack marker: label `{top.title} dan {N} lainnya`; tap → `showFSheet` with `EventCard` list.
+- [x] User location dot only when `userLocationProvider` returns a real device position; never draw a dot for the campus fallback. Initial center: origin, else selected campus coordinates, else a Jakarta fallback. If the origin resolves after the first build, move the map once; do not recenter on later pans. Handle null coordinates safely.
+- [x] Stack label uses `N = group length - 1`; a group of one is always a single marker.
+- [x] Handle empty result with a non-blocking message over the map, and error with retry.
+- [x] Keep marker widgets small; do not rebuild the map options on every provider tick.
 
 **Done when:** collisions stack correctly and every event with coordinates is reachable.
 
@@ -818,13 +818,13 @@ class ExploreState {
 final exploreControllerProvider = AsyncNotifierProvider<ExploreController, ExploreState>(...);
 ```
 
-- [ ] Explore includes past events: no default `from` or `to`.
-- [ ] Search bar uses `FTextField` with a search icon. Debounce 400 ms with a `Timer`; cancel on dispose. Search applies to title and host alias through `p_search`.
-- [ ] Filters: categories, campuses, majors, and an optional date range (two `FDateField.calendar` fields with a clear action). Sort defaults to time; allow distance and guests.
-- [ ] Page size 20. `loadMore` increments offset by current event count, prevents duplicate concurrent loads, and stops when a page returns fewer than 20.
-- [ ] Infinite scroll near the bottom triggers `loadMore`; footer shows loading while fetching.
-- [ ] Reset offset to 0 whenever search, filters, sort, or campus scope changes.
-- [ ] Empty state, initial loading, pagination error with retry. `EventCard` tap → `/events/{id}`.
+- [x] Explore includes past events: no default `from` or `to`.
+- [x] Search bar uses `FTextField` with a search icon. Debounce 400 ms with a `Timer`; cancel on dispose. Search applies to title and host alias through `p_search`.
+- [x] Filters: categories, campuses, majors, and an optional date range (two `FDateField.calendar` fields with a clear action). Sort defaults to time; allow distance and guests.
+- [x] Page size 20. `loadMore` increments offset by current event count, prevents duplicate concurrent loads, and stops when a page returns fewer than 20.
+- [x] Infinite scroll near the bottom triggers `loadMore`; footer shows loading while fetching.
+- [x] Reset offset to 0 whenever search, filters, sort, or campus scope changes.
+- [x] Empty state, initial loading, pagination error with retry. `EventCard` tap → `/events/{id}`.
 
 **Done when:** debounced search and filters reset pagination correctly and past events are reachable.
 
