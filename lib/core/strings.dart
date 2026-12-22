@@ -68,6 +68,8 @@ abstract final class S {
   static const noCampus = 'Kampus belum dipilih';
   static const noMajor = 'Jurusan belum dipilih';
   static const noFaculty = 'Fakultas belum diisi';
+  static const notFilled = 'Belum diisi';
+  static const profileMenu = 'Menu profil';
   static const email = 'Email';
   static const asGuest = 'Sebagai tamu';
   static const asHost = 'Sebagai penyelenggara';
@@ -115,6 +117,11 @@ abstract final class S {
 
   // Event detail.
   static const eventCancelled = 'Dibatalkan';
+  static const eventCancelledReason = 'Acara sudah dibatalkan.';
+  static const eventEndedReason = 'Acara sudah berakhir.';
+  static const registrationClosedReason = 'Pendaftaran sudah ditutup.';
+  static const eventFullReason = 'Acara sudah penuh.';
+  static const distance = 'Jarak';
   static const joinEvent = 'Ikut acara';
   static const leaveEvent = 'Keluar dari acara';
   static const joinTitle = 'Ikut acara ini?';
