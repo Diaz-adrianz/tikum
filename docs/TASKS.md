@@ -513,10 +513,10 @@ final userLocationProvider = FutureProvider<Position?>(...);
 final originLatLngProvider = FutureProvider<LatLng?>(...);
 ```
 
-- [ ] `currentPosition` checks location service enabled and permission. Request once; return null on denied/denied forever, timeout, or any platform failure. Never throw to the UI for a denied permission.
-- [ ] `userLocationProvider` caches the result for the session; do not prompt on every widget rebuild.
-- [ ] `originLatLngProvider` returns device location first, then selected campus coordinates, then null.
-- [ ] Use `LatLng` from `latlong2` at the provider boundary so map and distance code share one type.
+- [x] `currentPosition` checks location service enabled and permission. Request once; return null on denied/denied forever, timeout, or any platform failure. Never throw to the UI for a denied permission.
+- [x] `userLocationProvider` caches the result for the session; do not prompt on every widget rebuild.
+- [x] `originLatLngProvider` returns device location first, then selected campus coordinates, then null.
+- [x] Use `LatLng` from `latlong2` at the provider boundary so map and distance code share one type.
 
 **Done when:** feed/detail/map can ask for an origin once and always get a null-safe answer.
 
@@ -599,14 +599,14 @@ class GuestDetails {
 }
 ```
 
-- [ ] `EventSummary.fromFeedJson` reads snake_case RPC fields `guest_count`, `distance_km`, `is_joined`; defaults status to `published`.
-- [ ] `EventSummary.fromEventRow` reads nested `guests: [{count: n}]`, optional `status`, takes explicit `isJoined` and `distanceKm` arguments.
-- [ ] `EventDetail` is assembled by the repository from an event row, its nested count/majors, and the current user's guest row.
-- [ ] `EventFeedQuery` and `EventFilters` implement value equality and `hashCode` with `listEquals`/`Object.hashAll` so Riverpod families do not refetch forever.
-- [ ] `EventDraft.toJson()` converts every date to UTC ISO strings and excludes `majorIds` (saved separately) and `posterUrl` (saved through `setPoster`). `status` is included only for edits; create relies on the DB default.
-- [ ] Treat filter lists as immutable: `copyWith` replaces them and constructors wrap them with `List.unmodifiable`, so equality and provider families are stable.
-- [ ] `event_occupancy.dart` exposes `({int guests, int? capacity, OccupancyLevel level, String label}) occupancyOf(...)` with full at `guests >= capacity`, almost full at `guests >= 0.8 * capacity`, otherwise normal; labels come from `S`.
-- [ ] No `fromJson` casts a hidden profile column.
+- [x] `EventSummary.fromFeedJson` reads snake_case RPC fields `guest_count`, `distance_km`, `is_joined`; defaults status to `published`.
+- [x] `EventSummary.fromEventRow` reads nested `guests: [{count: n}]`, optional `status`, takes explicit `isJoined` and `distanceKm` arguments.
+- [x] `EventDetail` is assembled by the repository from an event row, its nested count/majors, and the current user's guest row.
+- [x] `EventFeedQuery` and `EventFilters` implement value equality and `hashCode` with `listEquals`/`Object.hashAll` so Riverpod families do not refetch forever.
+- [x] `EventDraft.toJson()` converts every date to UTC ISO strings and excludes `majorIds` (saved separately) and `posterUrl` (saved through `setPoster`). `status` is included only for edits; create relies on the DB default.
+- [x] Treat filter lists as immutable: `copyWith` replaces them and constructors wrap them with `List.unmodifiable`, so equality and provider families are stable.
+- [x] `event_occupancy.dart` exposes `({int guests, int? capacity, OccupancyLevel level, String label}) occupancyOf(...)` with full at `guests >= capacity`, almost full at `guests >= 0.8 * capacity`, otherwise normal; labels come from `S`.
+- [x] No `fromJson` casts a hidden profile column.
 
 **Done when:** every screen can consume typed models without re-parsing raw maps.
 
@@ -648,16 +648,16 @@ final eventRepositoryProvider = Provider<EventRepository>(...);
 final guestRepositoryProvider = Provider<GuestRepository>(...);
 ```
 
-- [ ] `EventRepository` takes `SupabaseClient` and `GuestRepository`; its provider watches `guestRepositoryProvider`. This lets `fetchDetail` reuse `fetchMyGuest` without duplicating the guest query.
-- [ ] `fetchFeed` calls `rpc('events_feed', params: {...})` with all SPEC params. Map enum `FeedSort` to its wire value. Send null for empty filter lists and null date bounds; SQL defaults must still work.
-- [ ] `fetchDetail` runs the SPEC query `events.select('*, guests(count), event_majors(major_id)').eq('id', id).single()`, then `fetchMyGuest`. `*` on `events` is allowed; profiles are still forbidden.
-- [ ] `fetchGuests` selects exactly `user_id, message, joined_at, profiles(full_name, avatar_url)` and orders by `joined_at`. Never add `profiles(student_number)`.
-- [ ] `fetchGuestDetails` calls `rpc('event_guest_list', params: {'p_event_id': eventId})`.
-- [ ] `join` inserts `{event_id, user_id, message, form_completed}`; `leave` deletes by event and user; `kick` deletes by event and target user. Let RLS enforce host ownership.
-- [ ] `create` inserts the event, selects only `id`, and returns it. `update` updates by id. `replaceMajors` deletes all event-major rows then inserts the new list; skip the insert when the list is empty.
-- [ ] `fetchHostedEvents` selects explicit event columns plus `guests(count)`, filters by `creator_id`, includes cancelled events, orders newest start first. `fetchJoinedEvents` does two reads: guest `event_id`s for the user, then explicit event rows plus `guests(count)` with `.inFilter('id', ids)`; map rows with `isJoined: true`. Drop cancelled events from the joined list; cancelled events stay visible on the host tab and by direct detail link.
-- [ ] Every method catches `PostgrestException`/`StorageException` and throws `AppException(errorMessage(error))`. Mapping of `23505` belongs to the profile repository.
-- [ ] No widget calls Supabase directly.
+- [x] `EventRepository` takes `SupabaseClient` and `GuestRepository`; its provider watches `guestRepositoryProvider`. This lets `fetchDetail` reuse `fetchMyGuest` without duplicating the guest query.
+- [x] `fetchFeed` calls `rpc('events_feed', params: {...})` with all SPEC params. Map enum `FeedSort` to its wire value. Send null for empty filter lists and null date bounds; SQL defaults must still work.
+- [x] `fetchDetail` runs the SPEC query `events.select('*, guests(count), event_majors(major_id)').eq('id', id).single()`, then `fetchMyGuest`. `*` on `events` is allowed; profiles are still forbidden.
+- [x] `fetchGuests` selects exactly `user_id, message, joined_at, profiles(full_name, avatar_url)` and orders by `joined_at`. Never add `profiles(student_number)`.
+- [x] `fetchGuestDetails` calls `rpc('event_guest_list', params: {'p_event_id': eventId})`.
+- [x] `join` inserts `{event_id, user_id, message, form_completed}`; `leave` deletes by event and user; `kick` deletes by event and target user. Let RLS enforce host ownership.
+- [x] `create` inserts the event, selects only `id`, and returns it. `update` updates by id. `replaceMajors` deletes all event-major rows then inserts the new list; skip the insert when the list is empty.
+- [x] `fetchHostedEvents` selects explicit event columns plus `guests(count)`, filters by `creator_id`, includes cancelled events, orders newest start first. `fetchJoinedEvents` does two reads: guest `event_id`s for the user, then explicit event rows plus `guests(count)` with `.inFilter('id', ids)`; map rows with `isJoined: true`. Drop cancelled events from the joined list; cancelled events stay visible on the host tab and by direct detail link.
+- [x] Every method catches `PostgrestException`/`StorageException` and throws `AppException(errorMessage(error))`. Mapping of `23505` belongs to the profile repository.
+- [x] No widget calls Supabase directly.
 
 **Done when:** all feed, detail, profile-tab, and guest mutations have one repository entry point.
 
@@ -682,10 +682,10 @@ final hostedEventsProvider = FutureProvider.autoDispose<List<EventSummary>>(...)
 final joinedEventsProvider = FutureProvider.autoDispose<List<EventSummary>>(...);
 ```
 
-- [ ] Feed provider injects `originLatLngProvider` into `query` only when the sort is distance; pass `p_user_lat`/`p_user_lng` through the repository.
-- [ ] `eventDetailProvider` invalidates `eventGuestsProvider`, `eventsFeedProvider`, `hostedEventsProvider`, and `joinedEventsProvider` after join/leave/kick/delete through explicit `ref.invalidate` calls in the calling widget; do not couple repositories to providers.
-- [ ] Host/joined providers return empty lists for signed-out users instead of throwing.
-- [ ] `guestDetailsProvider` is only watched by host UI.
+- [x] Feed provider injects `originLatLngProvider` into `query` only when the sort is distance; pass `p_user_lat`/`p_user_lng` through the repository.
+- [x] `eventDetailProvider` invalidates `eventGuestsProvider`, `eventsFeedProvider`, `hostedEventsProvider`, and `joinedEventsProvider` after join/leave/kick/delete through explicit `ref.invalidate` calls in the calling widget; do not couple repositories to providers.
+- [x] Host/joined providers return empty lists for signed-out users instead of throwing.
+- [x] `guestDetailsProvider` is only watched by host UI.
 
 **Done when:** each screen can watch one provider and mutations have a clear invalidation list.
 
@@ -732,11 +732,11 @@ class AsyncView<T> extends StatelessWidget {
 }
 ```
 
-- [ ] `EventCard` uses `FCard`: poster (`CachedNetworkImage` with `assets/images/placeholder.png` fallback), title, `formatCardDate`, `{n} bergabung`, distance when non-null, host alias. No distance row when null. Show a destructive `Dibatalkan` badge only when `showCancelled` and status is cancelled.
-- [ ] `GuestCard` uses `FAvatar` with initials fallback, full name (`Tamu` when RLS hides the profile row), message when present, and `timeago` for `joined_at`. Optional host actions call `onTap`/`onKick`.
-- [ ] `AsyncView` handles loading, error + retry, empty, and data. It is used by every async screen.
-- [ ] Filter sheet presents multi-select `FMultiSelect` for categories, campuses, and majors, with a `Terapkan` and `Bersihkan` action. Empty selection means no filter. It returns null when dismissed and preserves the initial selection on open.
-- [ ] Do not bake date ranges or sort into the filter sheet; those differ per screen.
+- [x] `EventCard` uses `FCard`: poster (`CachedNetworkImage` with `assets/images/placeholder.png` fallback), title, `formatCardDate`, `{n} bergabung`, distance when non-null, host alias. No distance row when null. Show a destructive `Dibatalkan` badge only when `showCancelled` and status is cancelled.
+- [x] `GuestCard` uses `FAvatar` with initials fallback, full name (`Tamu` when RLS hides the profile row), message when present, and `timeago` for `joined_at`. Optional host actions call `onTap`/`onKick`.
+- [x] `AsyncView` handles loading, error + retry, empty, and data. It is used by every async screen.
+- [x] Filter sheet presents multi-select `FMultiSelect` for categories, campuses, and majors, with a `Terapkan` and `Bersihkan` action. Empty selection means no filter. It returns null when dismissed and preserves the initial selection on open.
+- [x] Do not bake date ranges or sort into the filter sheet; those differ per screen.
 
 **Done when:** three feeds can share cards and filters without duplicating layout code.
 
@@ -756,13 +756,13 @@ class AsyncView<T> extends StatelessWidget {
 - Calendar branch screen at `/calendar`.
 - `DayStrip` with `DateTime selectedDay` and `ValueChanged<DateTime> onSelected`.
 
-- [ ] Day strip starts at `jakartaToday()`, scrolls forward endlessly with `ListView.builder` and no item count. Each cell shows Indonesian short weekday + day number. Selected cell uses `primary` background and `primaryForeground`.
-- [ ] Default selected day is today. Selecting a day builds `p_from = dayRangeJakarta(day).from`, `p_to = range.to`.
-- [ ] Filters: category/campus/major multi-select through `showEventFilterSheet`; sort through `FSelect<FeedSort>` with labels `Jarak terdekat`, `Waktu`, `Jumlah tamu`. Default sort is distance.
-- [ ] Watch `campusScopeProvider`; when it changes, replace the campus selection in the current filters with `[scope]` (or empty when null). Do not silently change categories/majors.
-- [ ] Query uses `limit: 100`, `offset: 0`, no search, `onlyMapped: false`, selected day range.
-- [ ] Render `EventCard` list with `onTap` → `/events/{id}`. Empty state: friendly Indonesian copy. Error state: retry.
-- [ ] Show active filters as chips and a way to clear them.
+- [x] Day strip starts at `jakartaToday()`, scrolls forward endlessly with `ListView.builder` and no item count. Each cell shows Indonesian short weekday + day number. Selected cell uses `primary` background and `primaryForeground`.
+- [x] Default selected day is today. Selecting a day builds `p_from = dayRangeJakarta(day).from`, `p_to = range.to`.
+- [x] Filters: category/campus/major multi-select through `showEventFilterSheet`; sort through `FSelect<FeedSort>` with labels `Jarak terdekat`, `Waktu`, `Jumlah tamu`. Default sort is distance.
+- [x] Watch `campusScopeProvider`; when it changes, replace the campus selection in the current filters with `[scope]` (or empty when null). Do not silently change categories/majors.
+- [x] Query uses `limit: 100`, `offset: 0`, no search, `onlyMapped: false`, selected day range.
+- [x] Render `EventCard` list with `onTap` → `/events/{id}`. Empty state: friendly Indonesian copy. Error state: retry.
+- [x] Show active filters as chips and a way to clear them.
 
 **Done when:** selecting a day, filter, or sort refetches the day feed and refresh never loops.
 
