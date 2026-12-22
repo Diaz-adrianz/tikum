@@ -841,13 +841,13 @@ final exploreControllerProvider = AsyncNotifierProvider<ExploreController, Explo
 **Interfaces produced:**
 - Profile branch screen at `/profile`.
 
-- [ ] Watch `myProfileProvider`, static data, `joinedEventsProvider`, and `hostedEventsProvider`.
-- [ ] Show avatar, full name, student number, email from `currentUserProvider`, campus name, major name, faculty. Handle missing values with a neutral Indonesian placeholder.
-- [ ] Ellipsis menu with `Ubah profil` → `/profile/edit` and `Keluar`. Keluar confirms in a dialog, calls `authControllerProvider.notifier.signOut()`, and the router returns to login.
-- [ ] `FTabs` with `Sebagai tamu` and `Sebagai penyelenggara`, each listing `EventCard` via `AsyncView`.
-- [ ] Host tab has a `Buat acara` button → `/events/new`. Host cards pass `showCancelled: true` so `Dibatalkan` appears.
-- [ ] Tapping any card opens `/events/{id}`. Error and empty states are distinct and friendly.
-- [ ] Do not fetch another user's profile; there is no other-user profile screen.
+- [x] Watch `myProfileProvider`, static data, `joinedEventsProvider`, and `hostedEventsProvider`.
+- [x] Show avatar, full name, student number, email from `currentUserProvider`, campus name, major name, faculty. Handle missing values with a neutral Indonesian placeholder.
+- [x] Ellipsis menu with `Ubah profil` → `/profile/edit` and `Keluar`. Keluar confirms in a dialog, calls `authControllerProvider.notifier.signOut()`, and the router returns to login.
+- [x] `FTabs` with `Sebagai tamu` and `Sebagai penyelenggara`, each listing `EventCard` via `AsyncView`.
+- [x] Host tab has a `Buat acara` button → `/events/new`. Host cards pass `showCancelled: true` so `Dibatalkan` appears.
+- [x] Tapping any card opens `/events/{id}`. Error and empty states are distinct and friendly.
+- [x] Do not fetch another user's profile; there is no other-user profile screen.
 
 **Done when:** both tabs show the correct event sets and the profile menu completes the edit/logout flows.
 
@@ -867,19 +867,19 @@ final exploreControllerProvider = AsyncNotifierProvider<ExploreController, Explo
 - Root route `/events/:id`.
 - `showJoinDialog` returns `({String? message, bool formCompleted})?`.
 
-- [ ] Watch `eventDetailProvider(id)`. Display poster, title, host alias, category name, campus name, target majors or `Semua jurusan`, description, schedule, registration deadline, location name/detail, and form link.
-- [ ] Form link opens externally through `url_launcher` with `LaunchMode.externalApplication`; hide when `form_url` is null.
-- [ ] Occupancy badge from `occupancyOf`: only when capacity is non-null. Full uses destructive, almost full uses `AppColors.warning`, normal uses neutral. Labels `{n}/{capacity}` or `{n} bergabung`.
-- [ ] Join/leave state comes from `detail.myGuest`:
+- [x] Watch `eventDetailProvider(id)`. Display poster, title, host alias, category name, campus name, target majors or `Semua jurusan`, description, schedule, registration deadline, location name/detail, and form link.
+- [x] Form link opens externally through `url_launcher` with `LaunchMode.externalApplication`; hide when `form_url` is null.
+- [x] Occupancy badge from `occupancyOf`: only when capacity is non-null. Full uses destructive, almost full uses `AppColors.warning`, normal uses neutral. Labels `{n}/{capacity}` or `{n} bergabung`.
+- [x] Join/leave state comes from `detail.myGuest`:
   - Joined → `Keluar dari acara`, simple confirm dialog.
   - Not joined but cancelled, ended, registration closed, or full → disabled button plus the matching Indonesian reason.
   - Otherwise `Ikut acara` opens the join dialog.
-- [ ] Join dialog: optional message `FTextField` with `maxLength: 280`; when `requires_form`, show the form link and required `FCheckbox` `Saya sudah mengisi semua formulir`. Confirm stays disabled until checked. Return `formCompleted: true` only when checked.
-- [ ] After join/leave: toast, invalidate detail/guest/feed/profile-tab providers, and refresh.
-- [ ] Distance: compute from `originLatLngProvider` and event coordinates; hide when either is missing. Embedded `FlutterMap` preview with one marker; no interaction or a disabled interaction flag. Hide the map preview and directions action when the event has no coordinates.
-- [ ] `Tambah ke kalender` uses `add_2_calendar` with title, description, start, end, location. Import that package with a prefix because it also exports an `Event` type that clashes with the domain `Event`. `Petunjuk arah` tries a `geo:` intent, then Google Maps, then OSM directions with `url_launcher`; show a toast if no handler exists.
-- [ ] Guest list below the details uses `GuestCard`s from `eventGuestsProvider`; show at most the full list as returned. Empty list message is friendly.
-- [ ] Handle cancelled events: show the `Dibatalkan` badge and no join action.
+- [x] Join dialog: optional message `FTextField` with `maxLength: 280`; when `requires_form`, show the form link and required `FCheckbox` `Saya sudah mengisi semua formulir`. Confirm stays disabled until checked. Return `formCompleted: true` only when checked.
+- [x] After join/leave: toast, invalidate detail/guest/feed/profile-tab providers, and refresh.
+- [x] Distance: compute from `originLatLngProvider` and event coordinates; hide when either is missing. Embedded `FlutterMap` preview with one marker; no interaction or a disabled interaction flag. Hide the map preview and directions action when the event has no coordinates.
+- [x] `Tambah ke kalender` uses `add_2_calendar` with title, description, start, end, location. Import that package with a prefix because it also exports an `Event` type that clashes with the domain `Event`. `Petunjuk arah` tries a `geo:` intent, then Google Maps, then OSM directions with `url_launcher`; show a toast if no handler exists.
+- [x] Guest list below the details uses `GuestCard`s from `eventGuestsProvider`; show at most the full list as returned. Empty list message is friendly.
+- [x] Handle cancelled events: show the `Dibatalkan` badge and no join action.
 
 **Done when:** a non-host can open, join, and leave an event, including the required-form path, with correct disabled reasons.
 
