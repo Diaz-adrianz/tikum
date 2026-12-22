@@ -85,6 +85,10 @@ These are the failure modes most likely to escape normal review:
 23. Event form: poster upload and map pin picker
 24. Final integration and static audit
 
+### Phase D — Release
+
+25. Play Store release preparation
+
 ---
 
 ## Phase A — Foundation
@@ -973,3 +977,40 @@ final exploreControllerProvider = AsyncNotifierProvider<ExploreController, Explo
 - [ ] Run `dart format lib` and `flutter analyze`; fix all findings.
 
 **Done when:** the full SPEC flow is wired, `flutter analyze` is clean, and no task leaves a placeholder or a hidden authorization shortcut.
+
+---
+
+### Task 25: Play Store release preparation
+
+**Files:**
+- Modify: `pubspec.yaml`
+- Modify: `android/app/build.gradle.kts`
+- Modify: `android/app/src/main/AndroidManifest.xml`
+- Modify: `README.md`
+- Create: `android/key.properties.example`
+- Create: `docs/RELEASE.md`
+
+**Depends on:** Task 24
+
+**Interfaces produced:**
+- Signed release App Bundle for package `app.project.kel4`.
+- Android app label `Tikum`, launcher icon generated from `assets/images/logo.png`.
+- `docs/RELEASE.md` release, signing, Google OAuth, and Play Console checklist.
+
+- [ ] Set `pubspec.yaml` `version: 1.0.0+1` and replace the default description with a Tikum description. Keep the package ID `app.project.kel4`; changing it requires new Google OAuth clients and is out of scope.
+- [ ] Add `flutter_launcher_icons` as a dev dependency only after verifying the current package version on pub.dev. Configure it with `image_path: assets/images/logo.png`, `ios: false`, `adaptive_icon_background: "#FFFFFF"`, `adaptive_icon_foreground: assets/images/logo.png`; run `dart run flutter_launcher_icons` and verify the generated Android mipmaps/adaptive icon files exist.
+- [ ] Change `android:label` in `android/app/src/main/AndroidManifest.xml` from `tikum` to `Tikum`. Keep existing permissions and `<queries>` entries unchanged.
+- [ ] Configure release signing in `android/app/build.gradle.kts`: load `key.properties` from `rootProject.file("key.properties")`, create a `release` signing config from `keyAlias`, `keyPassword`, `storeFile`, `storePassword`, and set `buildTypes.release.signingConfig` to it. `storeFile` is relative to the `android/` directory. Do not leave the debug signing config on release builds.
+- [ ] Create `android/key.properties.example` with placeholder `storePassword`, `keyPassword`, `keyAlias=upload`, and `storeFile=upload-keystore.jks`. Confirm `android/key.properties`, `*.jks`, `*.keystore`, and `env.json` are gitignored; never commit the real keystore or passwords.
+- [ ] Create `docs/RELEASE.md` covering:
+  - `keytool -genkeypair -v -keystore android/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`, creating `android/key.properties`, and safe key backup.
+  - Google Cloud OAuth: add the upload key SHA-1 for local release testing; after the first Play upload, add the Play App Signing SHA-1 from Play Console → App integrity to the Android OAuth client, then verify Google sign-in from an internal testing release.
+  - `flutter build appbundle --release --dart-define-from-file=env.json` and the output path `build/app/outputs/bundle/release/app-release.aab`.
+  - Play Console checklist: app details, Indonesian store listing copy (`Tikum — Campus Life`, short description ≤ 80 characters, full description), screenshots, feature graphic, content rating, data safety, and a public HTTPS privacy-policy URL.
+  - Data safety inventory: Google account email, name, avatar, student number, campus, major, faculty, event/guest content; device location is used on-device and is not stored by the app. Leave legal entity/contact placeholders for the owner to fill.
+  - Version bump rule: every Play upload needs a greater build number in `version: x.y.z+N`.
+- [ ] Update `README.md` with a short Release section linking to `docs/RELEASE.md` and the signed AAB command.
+- [ ] Locally generate an upload keystore and `android/key.properties` if absent, run `flutter build appbundle --release --dart-define-from-file=env.json`, and verify the AAB exists and is non-empty. Run `dart format lib` and `flutter analyze`.
+- [ ] Verify `git status --short` contains no `env.json`, keystore, password, or `key.properties` file.
+
+**Done when:** a signed release App Bundle builds with the production env file, the app has the Tikum label/icon and release signing config, and `docs/RELEASE.md` covers the remaining Play Console and OAuth steps without any secret committed.
