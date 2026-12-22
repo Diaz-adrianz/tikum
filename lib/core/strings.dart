@@ -126,6 +126,7 @@ abstract final class S {
   static const formLink = 'Buka formulir';
   static const formNotCompleted = 'Formulir belum selesai';
   static const formCompleted = 'Formulir sudah selesai';
+  static const guestFallback = 'Tamu';
   static const guestList = 'Tamu yang bergabung';
   static const noGuests = 'Belum ada tamu. Jadi yang pertama bergabung!';
   static const joinedSuccess = 'Kamu berhasil bergabung.';
