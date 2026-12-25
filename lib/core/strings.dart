@@ -175,7 +175,7 @@ abstract final class S {
   static const locationDetail = 'Detail lokasi';
   static const locationDetailHint = 'Gedung, lantai, atau ruangan';
   static const pickLocation = 'Pilih titik lokasi';
-  static const removeLocation = 'Hapus titik';
+  static const removeLocation = 'Hapus pin';
   static const startAt = 'Mulai';
   static const endAt = 'Selesai';
   static const startDate = 'Tanggal mulai';

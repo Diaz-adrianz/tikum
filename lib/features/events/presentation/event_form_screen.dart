@@ -1,11 +1,16 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:tikum/app/router.dart';
+import 'package:tikum/core/location/location_providers.dart';
 import 'package:tikum/core/strings.dart';
+import 'package:tikum/core/supabase/storage_repository.dart';
 import 'package:tikum/core/utils/datetime.dart';
 import 'package:tikum/core/utils/errors.dart';
 import 'package:tikum/core/widgets/toast.dart';
@@ -13,6 +18,7 @@ import 'package:tikum/features/auth/providers/auth_providers.dart';
 import 'package:tikum/features/events/data/event_repository.dart';
 import 'package:tikum/features/events/domain/event.dart';
 import 'package:tikum/features/events/domain/event_draft.dart';
+import 'package:tikum/features/events/presentation/widgets/map_pin_picker.dart';
 import 'package:tikum/features/events/providers/event_providers.dart';
 import 'package:tikum/features/guests/providers/guest_providers.dart';
 import 'package:tikum/features/static_data/domain/campus.dart';
@@ -38,6 +44,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   final _locationDetail = TextEditingController();
   final _capacity = TextEditingController();
   final _formUrl = TextEditingController();
+  final _picker = ImagePicker();
 
   String? _persistedId;
   String? _creatorId;
@@ -47,6 +54,9 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   double? _latitude;
   double? _longitude;
   String? _mapPlaceId;
+  String? _posterUrl;
+  Uint8List? _posterBytes;
+  bool _uploadingPoster = false;
   DateTime? _startDate;
   DateTime? _endDate;
   DateTime? _deadlineDate;
@@ -97,6 +107,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     _latitude = event.latitude;
     _longitude = event.longitude;
     _mapPlaceId = event.mapPlaceId;
+    _posterUrl = event.posterUrl;
     _requiresForm = event.requiresForm;
     _cancelled = event.isCancelled;
 
@@ -133,6 +144,104 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   static String? _optional(TextEditingController controller) {
     final value = controller.text.trim();
     return value.isEmpty ? null : value;
+  }
+
+  Future<void> _pickPoster() async {
+    final eventId = _persistedId;
+    if (eventId == null || _uploadingPoster) {
+      return;
+    }
+    try {
+      final file = await _picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1280,
+        imageQuality: 85,
+      );
+      if (file == null) {
+        return;
+      }
+      final bytes = await file.readAsBytes();
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _posterBytes = bytes;
+        _uploadingPoster = true;
+      });
+      final url = await ref
+          .read(storageRepositoryProvider)
+          .uploadPoster(eventId: eventId, bytes: bytes);
+      await ref.read(eventRepositoryProvider).setPoster(eventId, url);
+      if (!mounted) {
+        return;
+      }
+      setState(() => _posterUrl = url);
+      ref
+        ..invalidate(eventDetailProvider(eventId))
+        ..invalidate(eventsFeedProvider)
+        ..invalidate(joinedEventsProvider)
+        ..invalidate(hostedEventsProvider);
+      showToast(context, S.posterSaved);
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+      final message = errorMessage(error);
+      showToast(
+        context,
+        message == S.genericError ? S.posterError : message,
+        error: true,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _uploadingPoster = false);
+      }
+    }
+  }
+
+  Future<void> _pickLocation() async {
+    LatLng? current;
+    if (_latitude != null && _longitude != null) {
+      current = LatLng(_latitude!, _longitude!);
+    }
+    LatLng? fallback;
+    final campus = ref.read(selectedCampusProvider);
+    if (campus != null && campus.hasCoordinates) {
+      fallback = LatLng(campus.latitude!, campus.longitude!);
+    }
+    if (fallback == null) {
+      try {
+        fallback = await ref.read(originLatLngProvider.future);
+      } catch (_) {
+        fallback = null;
+      }
+    }
+    if (!mounted) {
+      return;
+    }
+    final result = await showMapPinPicker(
+      context,
+      initial: current,
+      fallbackCenter: fallback,
+    );
+    if (result == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _latitude = result.latitude;
+      _longitude = result.longitude;
+      _mapPlaceId = null;
+      _coordinatesError = null;
+    });
+  }
+
+  void _clearLocation() {
+    setState(() {
+      _latitude = null;
+      _longitude = null;
+      _mapPlaceId = null;
+      _coordinatesError = null;
+    });
   }
 
   bool _validate() {
@@ -353,9 +462,59 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     };
     final theme = context.theme;
 
+    final posterPreview = _posterBytes != null
+        ? Image.memory(_posterBytes!, fit: BoxFit.cover)
+        : (_posterUrl != null
+              ? CachedNetworkImage(
+                  imageUrl: _posterUrl!,
+                  fit: BoxFit.cover,
+                  placeholder: (_, _) =>
+                      const Center(child: FCircularProgress()),
+                  errorWidget: (_, _, _) => Image.asset(
+                    'assets/images/placeholder.png',
+                    fit: BoxFit.cover,
+                  ),
+                )
+              : Image.asset(
+                  'assets/images/placeholder.png',
+                  fit: BoxFit.cover,
+                ));
+    final hasPin = _latitude != null && _longitude != null;
+
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        Text(
+          S.poster,
+          style: theme.typography.body.sm.copyWith(
+            color: theme.colors.mutedForeground,
+          ),
+        ),
+        const SizedBox(height: 8),
+        ClipRRect(
+          borderRadius: theme.style.borderRadius.md,
+          child: AspectRatio(aspectRatio: 16 / 9, child: posterPreview),
+        ),
+        const SizedBox(height: 12),
+        FButton(
+          variant: .outline,
+          onPress: _persistedId == null || _uploadingPoster
+              ? null
+              : _pickPoster,
+          child: _uploadingPoster
+              ? const FCircularProgress()
+              : const Text(S.uploadPoster),
+        ),
+        if (_persistedId == null) ...[
+          const SizedBox(height: 8),
+          Text(
+            S.saveEventFirst,
+            style: theme.typography.body.sm.copyWith(
+              color: theme.colors.mutedForeground,
+            ),
+          ),
+        ],
+        const SizedBox(height: 24),
         FTextField(
           control: FTextFieldControl.managed(controller: _title),
           label: const Text(S.title),
@@ -433,6 +592,37 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
           label: const Text(S.locationDetail),
           hint: S.locationDetailHint,
           textInputAction: TextInputAction.next,
+        ),
+        const SizedBox(height: 12),
+        if (hasPin) ...[
+          Text(
+            '${_latitude!.toStringAsFixed(6)}, ${_longitude!.toStringAsFixed(6)}',
+            style: theme.typography.body.sm.copyWith(
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            FButton(
+              variant: .outline,
+              size: .sm,
+              mainAxisSize: MainAxisSize.min,
+              onPress: _pickLocation,
+              child: const Text(S.pickLocation),
+            ),
+            if (hasPin)
+              FButton(
+                variant: .outline,
+                size: .sm,
+                mainAxisSize: MainAxisSize.min,
+                onPress: _clearLocation,
+                child: const Text(S.removeLocation),
+              ),
+          ],
         ),
         if (_coordinatesError != null) ...[
           const SizedBox(height: 8),
