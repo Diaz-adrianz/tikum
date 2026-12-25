@@ -16,7 +16,7 @@ class AppException implements Exception {
 
 String errorMessage(Object error) {
   if (kDebugMode) {
-    print(error);
+    debugPrint(error.toString());
   }
 
   if (error is AppException) {

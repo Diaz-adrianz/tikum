@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:tikum/core/strings.dart';
+import 'package:tikum/core/utils/datetime.dart';
 import 'package:tikum/features/guests/domain/guest.dart';
 
 class GuestCard extends StatelessWidget {
@@ -40,7 +41,7 @@ class GuestCard extends StatelessWidget {
                   ],
                   const SizedBox(height: 4),
                   Text(
-                    timeago.format(guest.joinedAt.toLocal(), locale: 'id'),
+                    timeago.format(toJakarta(guest.joinedAt), locale: 'id'),
                     style: theme.typography.body.xs.copyWith(
                       color: theme.colors.mutedForeground,
                     ),
