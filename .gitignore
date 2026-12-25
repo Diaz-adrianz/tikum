@@ -25,6 +25,9 @@ migrate_working_dir/
 
 # Local secrets
 env.json
+android/key.properties
+*.jks
+*.keystore
 
 # Agent scratch
 .superpowers/

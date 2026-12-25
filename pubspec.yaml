@@ -1,7 +1,7 @@
 name: tikum
-description: 'A new Flutter project.'
+description: 'Tikum — Campus Life: find campus events.'
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.14.0
@@ -34,6 +34,14 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   forui_cli: ^0.28.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/images/logo.png
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: assets/images/logo.png
 
 flutter:
   uses-material-design: true
