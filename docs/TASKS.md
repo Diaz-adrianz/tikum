@@ -947,13 +947,13 @@ final exploreControllerProvider = AsyncNotifierProvider<ExploreController, Explo
 - `Future<LatLng?> showMapPinPicker(BuildContext, {LatLng? initial, LatLng? fallbackCenter})`.
 - Poster section with its own `Unggah poster` action.
 
-- [ ] Poster picker: `ImagePicker` with `maxWidth: 1280`, `imageQuality: 85`; preview selected image; upload only through `StorageRepository.uploadPoster` + `EventRepository.setPoster`.
-- [ ] Disable poster upload until `_eventId != null` (event saved). In create mode show hint `Simpan acara dulu untuk mengunggah poster`. In edit mode enable immediately.
-- [ ] Poster save is independent from data save and from `replaceMajors`; saving data must not re-upload the poster.
-- [ ] Map pin picker: full-screen or dialog `FlutterMap` with OSM tiles and `userAgentPackageName: 'app.project.kel4'`. Tap sets a pin; confirm returns `LatLng`; cancel returns null. Initial center: existing pin, else selected campus, else origin, else Jakarta fallback.
-- [ ] Both `latitude` and `longitude` are written together from the picker; a `Hapus pin` action clears both. Never send only one.
-- [ ] After saving the pin, return to the form and show the coordinates; validation in Task 22 still applies on submit.
-- [ ] Use cache-busted poster URLs returned by storage; do not append the cache-bust query twice. After a poster save, refresh event detail and feeds so the new image appears.
+- [x] Poster picker: `ImagePicker` with `maxWidth: 1280`, `imageQuality: 85`; preview selected image; upload only through `StorageRepository.uploadPoster` + `EventRepository.setPoster`.
+- [x] Disable poster upload until `_eventId != null` (event saved). In create mode show hint `Simpan acara dulu untuk mengunggah poster`. In edit mode enable immediately.
+- [x] Poster save is independent from data save and from `replaceMajors`; saving data must not re-upload the poster.
+- [x] Map pin picker: full-screen or dialog `FlutterMap` with OSM tiles and `userAgentPackageName: 'app.project.kel4'`. Tap sets a pin; confirm returns `LatLng`; cancel returns null. Initial center: existing pin, else selected campus, else origin, else Jakarta fallback.
+- [x] Both `latitude` and `longitude` are written together from the picker; a `Hapus pin` action clears both. Never send only one.
+- [x] After saving the pin, return to the form and show the coordinates; validation in Task 22 still applies on submit.
+- [x] Use cache-busted poster URLs returned by storage; do not append the cache-bust query twice. After a poster save, refresh event detail and feeds so the new image appears.
 
 **Done when:** an existing event can change its poster without touching data fields, and coordinates are always written as a pair.
 
@@ -967,14 +967,14 @@ final exploreControllerProvider = AsyncNotifierProvider<ExploreController, Explo
 
 **Depends on:** Tasks 1–23
 
-- [ ] Replace every remaining placeholder screen from Task 9 with the real screen built in Tasks 16–19.
-- [ ] Verify every navigation target points to a declared route: event detail, edit, create, profile edit, login, onboarding.
-- [ ] Audit all literals: user-facing strings live in `S`; no hardcoded colors outside `lib/core/theme/`; no `print`; no `select('*')` on `profiles`; no Supabase calls in `presentation/`.
-- [ ] Audit async states: Calendar, Map, Explore, Profile, Event Detail, Event Form, Profile Form, and Login all handle loading/empty/error.
-- [ ] Audit timezone: every database write uses UTC ISO strings; every display formats with `Asia/Jakarta` and `id_ID`.
-- [ ] Audit join/leave/kick/delete flows for provider invalidation; no stale guest count or stale `is_joined`.
-- [ ] Remove unused imports and unused generated theme fields only when they are not referenced.
-- [ ] Run `dart format lib` and `flutter analyze`; fix all findings.
+- [x] Replace every remaining placeholder screen from Task 9 with the real screen built in Tasks 16–19.
+- [x] Verify every navigation target points to a declared route: event detail, edit, create, profile edit, login, onboarding.
+- [x] Audit all literals: user-facing strings live in `S`; no hardcoded colors outside `lib/core/theme/`; no `print`; no `select('*')` on `profiles`; no Supabase calls in `presentation/`.
+- [x] Audit async states: Calendar, Map, Explore, Profile, Event Detail, Event Form, Profile Form, and Login all handle loading/empty/error.
+- [x] Audit timezone: every database write uses UTC ISO strings; every display formats with `Asia/Jakarta` and `id_ID`.
+- [x] Audit join/leave/kick/delete flows for provider invalidation; no stale guest count or stale `is_joined`.
+- [x] Remove unused imports and unused generated theme fields only when they are not referenced.
+- [x] Run `dart format lib` and `flutter analyze`; fix all findings.
 
 **Done when:** the full SPEC flow is wired, `flutter analyze` is clean, and no task leaves a placeholder or a hidden authorization shortcut.
 
