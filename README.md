@@ -32,3 +32,11 @@ flutter run --dart-define-from-file=env.json
 - `env.json` is gitignored. Never commit it or any key.
 - The app is Android-first. The database stores UTC; the UI renders `Asia/Jakarta`.
 - Database schema files are applied manually and are forward-only.
+
+## Release
+
+See [docs/RELEASE.md](docs/RELEASE.md) for signing, Google OAuth, Play Console, and data safety steps.
+
+```bash
+flutter build appbundle --release --dart-define-from-file=env.json
+```
