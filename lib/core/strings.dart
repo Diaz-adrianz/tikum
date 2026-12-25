@@ -162,6 +162,8 @@ abstract final class S {
       'Acara ini akan dihapus permanen beserta daftar tamunya. Lanjutkan?';
   static const deleteSuccess = 'Acara dihapus.';
   static const deleteError = 'Gagal menghapus acara. Coba lagi.';
+  static const eventMenu = 'Menu acara';
+  static const joinedAt = 'Bergabung pada';
 
   // Event form.
   static const title = 'Judul acara';
@@ -176,6 +178,13 @@ abstract final class S {
   static const removeLocation = 'Hapus titik';
   static const startAt = 'Mulai';
   static const endAt = 'Selesai';
+  static const startDate = 'Tanggal mulai';
+  static const startTime = 'Jam mulai';
+  static const endDate = 'Tanggal selesai';
+  static const endTime = 'Jam selesai';
+  static const time = 'Jam';
+  static const startRequired = 'Tanggal dan jam mulai wajib diisi.';
+  static const endRequired = 'Tanggal dan jam selesai wajib diisi.';
   static const capacity = 'Kapasitas';
   static const capacityHint = 'Kosongkan jika tidak dibatasi';
   static const formUrl = 'Tautan formulir';
