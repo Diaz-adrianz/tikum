@@ -897,11 +897,11 @@ final exploreControllerProvider = AsyncNotifierProvider<ExploreController, Explo
 - Host ellipsis menu on event detail.
 - `showGuestDetailsSheet(BuildContext, GuestDetails)`.
 
-- [ ] Show the ellipsis menu only when `event.creatorId == currentUser.id`: `Ubah acara` → `/events/{id}/edit`; `Hapus acara` → confirm dialog → `EventRepository.delete` → toast → `context.go('/profile')` (or pop when possible); refresh profile tabs.
-- [ ] Host can tap a guest card to fetch `guestDetailsProvider(eventId)` and show a sheet with full name, student number, faculty, form-completed status, message, and joined time. Show a loading state while the RPC runs.
-- [ ] Host can kick from the guest card menu or the details sheet. Confirm dialog; call `GuestRepository.kick(eventId, userId)`; toast; invalidate detail, guests, and host profile tab.
-- [ ] A non-host must not see host menu actions; RLS still enforces authorization.
-- [ ] Cancelled events remain visible to the host and keep the `Ubah acara`/`Hapus acara` menu.
+- [x] Show the ellipsis menu only when `event.creatorId == currentUser.id`: `Ubah acara` → `/events/{id}/edit`; `Hapus acara` → confirm dialog → `EventRepository.delete` → toast → `context.go('/profile')` (or pop when possible); refresh profile tabs.
+- [x] Host can tap a guest card to fetch `guestDetailsProvider(eventId)` and show a sheet with full name, student number, faculty, form-completed status, message, and joined time. Show a loading state while the RPC runs.
+- [x] Host can kick from the guest card menu or the details sheet. Confirm dialog; call `GuestRepository.kick(eventId, userId)`; toast; invalidate detail, guests, and host profile tab.
+- [x] A non-host must not see host menu actions; RLS still enforces authorization.
+- [x] Cancelled events remain visible to the host and keep the `Ubah acara`/`Hapus acara` menu.
 
 **Done when:** the host can edit, delete, inspect, and remove guests without exposing student numbers to non-hosts.
 
@@ -919,17 +919,17 @@ final exploreControllerProvider = AsyncNotifierProvider<ExploreController, Explo
 - Route `/events/new` and `/events/:id/edit`.
 - Form title `Buat acara` or `Ubah acara`.
 
-- [ ] Load `eventDetailProvider(id)` in edit mode and prefill every field. In create mode start blank; `host_alias`, category, campus, target majors, deadline, capacity, form URL, and coordinates are optional unless validation says otherwise. If edit mode is opened by a non-creator, show an Indonesian error and pop; RLS still enforces the write.
-- [ ] Fields: title, description, host alias, category (`FSelect<Category>`), campus (`FSelect<Campus>`), target majors (`FMultiSelect<Major>`, no selection = all), location name, location detail, start date/time, end date/time, registration deadline, capacity, form URL, requires-form switch.
-- [ ] Use `FDateField.calendar` and `FTimeField.picker`; interpret entered values in `Asia/Jakarta` and convert to UTC with `toUtc` before saving.
-- [ ] Validation mirrors the DB: title and location name required; end after start; requires-form needs a non-empty form URL; capacity null or greater than zero; latitude and longitude both present or both absent. Show field-level errors in Indonesian.
-- [ ] Save:
+- [x] Load `eventDetailProvider(id)` in edit mode and prefill every field. In create mode start blank; `host_alias`, category, campus, target majors, deadline, capacity, form URL, and coordinates are optional unless validation says otherwise. If edit mode is opened by a non-creator, show an Indonesian error and pop; RLS still enforces the write.
+- [x] Fields: title, description, host alias, category (`FSelect<Category>`), campus (`FSelect<Campus>`), target majors (`FMultiSelect<Major>`, no selection = all), location name, location detail, start date/time, end date/time, registration deadline, capacity, form URL, requires-form switch.
+- [x] Use `FDateField.calendar` and `FTimeField.picker`; interpret entered values in `Asia/Jakarta` and convert to UTC with `toUtc` before saving.
+- [x] Validation mirrors the DB: title and location name required; end after start; requires-form needs a non-empty form URL; capacity null or greater than zero; latitude and longitude both present or both absent. Show field-level errors in Indonesian.
+- [x] Save:
   - Create → `EventRepository.create(draft)` returns the new id; keep the form on that event so poster upload becomes available; call `replaceMajors`.
   - Edit → `update`, then `replaceMajors` (delete then insert; empty list deletes all).
   - Disable double submit; show progress; toast success/failure.
-- [ ] Edit mode exposes a `Batalkan acara` `FSwitch` that sets `status: 'cancelled'`; do not add a status field in create mode.
-- [ ] After a create save, show a `Selesai` action back to the event detail. After an edit save, pop. In both cases invalidate event detail, feeds, and profile tabs that could show the event.
-- [ ] Do not upload a poster in this task; the poster action is Task 23 and stays disabled until the event row exists.
+- [x] Edit mode exposes a `Batalkan acara` `FSwitch` that sets `status: 'cancelled'`; do not add a status field in create mode.
+- [x] After a create save, show a `Selesai` action back to the event detail. After an edit save, pop. In both cases invalidate event detail, feeds, and profile tabs that could show the event.
+- [x] Do not upload a poster in this task; the poster action is Task 23 and stays disabled until the event row exists.
 
 **Done when:** create and edit save valid data, rejected data never reaches Supabase, and editing preserves target majors.
 
