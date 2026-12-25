@@ -16,9 +16,11 @@ import 'package:tikum/core/widgets/async_view.dart';
 import 'package:tikum/core/widgets/confirm_dialog.dart';
 import 'package:tikum/core/widgets/toast.dart';
 import 'package:tikum/features/auth/providers/auth_providers.dart';
+import 'package:tikum/features/events/data/event_repository.dart';
 import 'package:tikum/features/events/domain/event.dart';
 import 'package:tikum/features/events/domain/event_detail.dart';
 import 'package:tikum/features/events/presentation/widgets/event_map_preview.dart';
+import 'package:tikum/features/events/presentation/widgets/guest_details_sheet.dart';
 import 'package:tikum/features/events/presentation/widgets/join_dialog.dart';
 import 'package:tikum/features/events/presentation/widgets/occupancy_badge.dart';
 import 'package:tikum/features/events/providers/event_providers.dart';
@@ -45,6 +47,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
     ref
       ..invalidate(eventDetailProvider(widget.eventId))
       ..invalidate(eventGuestsProvider(widget.eventId))
+      ..invalidate(guestDetailsProvider(widget.eventId))
       ..invalidate(eventsFeedProvider)
       ..invalidate(joinedEventsProvider)
       ..invalidate(hostedEventsProvider);
@@ -202,12 +205,122 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
     }
   }
 
+  Future<void> _deleteEvent() async {
+    if (_busy) {
+      return;
+    }
+    final confirmed = await confirmDialog(
+      context,
+      title: S.deleteEvent,
+      message: S.deleteConfirm,
+      confirmLabel: S.deleteEvent,
+      destructive: true,
+    );
+    if (!confirmed || !mounted) {
+      return;
+    }
+
+    setState(() => _busy = true);
+    try {
+      await ref.read(eventRepositoryProvider).delete(widget.eventId);
+      if (!mounted) {
+        return;
+      }
+      ref
+        ..invalidate(eventDetailProvider(widget.eventId))
+        ..invalidate(eventGuestsProvider(widget.eventId))
+        ..invalidate(guestDetailsProvider(widget.eventId))
+        ..invalidate(eventsFeedProvider)
+        ..invalidate(joinedEventsProvider)
+        ..invalidate(hostedEventsProvider);
+      showToast(context, S.deleteSuccess);
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go(AppRoutes.profile);
+      }
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+      final message = errorMessage(error);
+      showToast(
+        context,
+        message == S.genericError ? S.deleteError : message,
+        error: true,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _busy = false);
+      }
+    }
+  }
+
+  Future<void> _kickGuest(String userId) async {
+    if (_busy) {
+      return;
+    }
+    final confirmed = await confirmDialog(
+      context,
+      title: S.kickGuest,
+      message: S.kickConfirm,
+      confirmLabel: S.kickGuest,
+      destructive: true,
+    );
+    if (!confirmed || !mounted) {
+      return;
+    }
+
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(guestRepositoryProvider)
+          .kick(eventId: widget.eventId, userId: userId);
+      if (!mounted) {
+        return;
+      }
+      showToast(context, S.kickSuccess);
+      ref
+        ..invalidate(eventDetailProvider(widget.eventId))
+        ..invalidate(eventGuestsProvider(widget.eventId))
+        ..invalidate(guestDetailsProvider(widget.eventId))
+        ..invalidate(eventsFeedProvider)
+        ..invalidate(hostedEventsProvider);
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+      final message = errorMessage(error);
+      showToast(
+        context,
+        message == S.genericError ? S.kickError : message,
+        error: true,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _busy = false);
+      }
+    }
+  }
+
+  void _openGuestDetails(Guest guest) {
+    showGuestDetailsLoaderSheet(
+      context,
+      eventId: widget.eventId,
+      userId: guest.userId,
+      onKick: () => _kickGuest(guest.userId),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final detailState = ref.watch(eventDetailProvider(widget.eventId));
     final guestsState = ref.watch(eventGuestsProvider(widget.eventId));
     final origin = ref.watch(originLatLngProvider).value;
     final staticData = ref.watch(staticDataProvider).value;
+    final userId = ref.watch(currentUserProvider)?.id;
+    final detail = detailState.value;
+    final isHost = detail != null && detail.event.creatorId == userId;
 
     return FScaffold(
       header: FHeader.nested(
@@ -219,12 +332,51 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
                 : context.go(AppRoutes.calendar),
           ),
         ],
+        suffixes: [
+          if (isHost)
+            FPopoverMenu(
+              menuBuilder: (context, controller, _) => [
+                FItemGroup.group(
+                  children: [
+                    FItem(
+                      prefix: const Icon(FLucideIcons.pencil),
+                      title: const Text(S.editEvent),
+                      onPress: () {
+                        controller.hide();
+                        context.push(AppRoutes.eventEdit(widget.eventId));
+                      },
+                    ),
+                    FItem(
+                      variant: FItemVariant.destructive,
+                      prefix: const Icon(FLucideIcons.trash2),
+                      title: const Text(S.deleteEvent),
+                      onPress: () {
+                        controller.hide();
+                        _deleteEvent();
+                      },
+                    ),
+                  ],
+                ),
+              ],
+              builder: (context, controller, _) => FHeaderAction(
+                icon: const Icon(FLucideIcons.ellipsis),
+                onPress: controller.toggle,
+                semanticsLabel: S.eventMenu,
+              ),
+            ),
+        ],
       ),
       child: AsyncView<EventDetail>(
         value: detailState,
         onRetry: () => ref.invalidate(eventDetailProvider(widget.eventId)),
-        builder: (context, detail) =>
-            _buildContent(context, detail, guestsState, origin, staticData),
+        builder: (context, detail) => _buildContent(
+          context,
+          detail,
+          guestsState,
+          origin,
+          staticData,
+          userId,
+        ),
       ),
     );
   }
@@ -235,6 +387,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
     AsyncValue<List<Guest>> guestsState,
     LatLng? origin,
     StaticData? staticData,
+    String? userId,
   ) {
     final theme = context.theme;
     final event = detail.event;
@@ -247,6 +400,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
     final distanceKm = origin != null && target != null
         ? const Distance().as(LengthUnit.Kilometer, origin, target)
         : null;
+    final isHost = userId != null && event.creatorId == userId;
     final majorNames = _majorNames(detail, staticData);
     final deadline = event.registrationDeadline;
     final deadlineText = deadline == null
@@ -401,7 +555,13 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
             children: [
               for (var index = 0; index < guests.length; index++) ...[
                 if (index > 0) const SizedBox(height: 8),
-                GuestCard(guest: guests[index]),
+                GuestCard(
+                  guest: guests[index],
+                  onTap: isHost ? () => _openGuestDetails(guests[index]) : null,
+                  onKick: isHost
+                      ? () => _kickGuest(guests[index].userId)
+                      : null,
+                ),
               ],
             ],
           ),
